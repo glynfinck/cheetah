@@ -1,31 +1,52 @@
 {
   "name": "@glynfinck/cheetah",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "A TypeScript ORM for kdb+/q",
+  "main": "dist/index.js",
   "scripts": {
-    "test": "mocha --recursive",
-    "test:cheetah": "mocha \"test/cheetah\"",
-    "test:connection": "mocha \"test/connection\"",
-    "test:model": "mocha \"test/model\"",
-    "test:schema": "mocha \"test/schema\"",
-    "test:schematypes": "mocha \"test/schema-types\"",
-    "test:utils": "mocha \"test/utils\"",
-    "test:testutils": "mocha \"test/test-utils\"",
-    "test:connectionserver": "mocha \"test/connection-server\""
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "tsc && mocha",
+    "prepack": "npm run build",
+    "test:connection": "mocha --spec \"test/connection/**/*.test.ts\"",
+    "test:model": "mocha --spec \"test/model/**/*.test.ts\"",
+    "test:schema": "mocha --spec \"test/schema/**/*.test.ts\"",
+    "test:schematypes": "mocha --spec \"test/schema-types/**/*.test.ts\"",
+    "test:utils": "mocha --spec \"test/utils/**/*.test.ts\"",
+    "test:query": "mocha --spec \"test/query/**/*.test.ts\""
   },
-  "keywords": [],
+  "keywords": [
+    "kdb",
+    "kdb+",
+    "q",
+    "orm",
+    "typescript",
+    "timeseries"
+  ],
   "author": "Glyn Finck",
   "license": "ISC",
   "dependencies": {
-    "decimal.js": "^10.3.1",
-    "lodash": "^4.17.21",
-    "websocket-as-promised": "^2.0.1",
-    "ws": "^8.2.3"
+    "decimal.js": "^10.6.0",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
-    "child_process": "^1.0.2",
-    "mkdirp": "^1.0.4",
-    "rimraf": "^3.0.2"
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "mocha": "^12.0.3",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  },
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "q"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glynfinck/cheetah.git"
   }
 }
