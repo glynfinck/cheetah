@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "node20",
+    "strict": true,
+    "noImplicitOverride": true,
+    "types": ["node", "mocha"],
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "test"]
+}
